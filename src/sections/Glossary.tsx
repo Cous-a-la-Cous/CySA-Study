@@ -4,12 +4,10 @@ import { DOMAINS } from "../data/domains";
 
 export default function Glossary({ onExit }: { onExit: () => void }) {
   const [query, setQuery] = useState("");
-  const [domainFilter, setDomainFilter] = useState<number | null>(null);
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
     return ALL_GLOSSARY.filter((t) => {
-      if (domainFilter !== null && t.domain !== domainFilter) return false;
       if (!q) return true;
       return (
         t.term.toLowerCase().includes(q) ||
@@ -17,7 +15,7 @@ export default function Glossary({ onExit }: { onExit: () => void }) {
         t.def.toLowerCase().includes(q)
       );
     }).sort((a, b) => a.term.localeCompare(b.term));
-  }, [query, domainFilter]);
+  }, [query]);
 
   return (
     <div className="mx-auto w-full max-w-3xl px-4 pb-16">
@@ -34,7 +32,7 @@ export default function Glossary({ onExit }: { onExit: () => void }) {
         Every acronym and key term on the blueprint. Search by abbreviation, full name, or concept.
       </p>
 
-      {/* sticky search + filters */}
+      {/* sticky search */}
       <div className="sticky top-0 z-10 -mx-4 border-b border-border bg-background/95 px-4 pb-3 pt-2 backdrop-blur">
         <input
           value={query}
@@ -42,18 +40,6 @@ export default function Glossary({ onExit }: { onExit: () => void }) {
           placeholder="Search — try “CVSS”, “sandbox”, “beaconing”…"
           className="w-full rounded-lg border border-border bg-card px-4 py-2.5 text-sm outline-none placeholder:text-muted-foreground/50 focus:border-primary/60 focus-visible:ring-2 focus-visible:ring-ring"
         />
-        <div className="mt-2 flex flex-wrap gap-1.5">
-          <FilterChip active={domainFilter === null} onClick={() => setDomainFilter(null)} label="All" />
-          {DOMAINS.map((d) => (
-            <FilterChip
-              key={d.id}
-              active={domainFilter === d.id}
-              onClick={() => setDomainFilter(domainFilter === d.id ? null : d.id)}
-              label={d.code}
-              color={d.color}
-            />
-          ))}
-        </div>
       </div>
 
       {/* results */}
@@ -83,19 +69,5 @@ export default function Glossary({ onExit }: { onExit: () => void }) {
         })}
       </div>
     </div>
-  );
-}
-
-function FilterChip({ active, onClick, label, color }: { active: boolean; onClick: () => void; label: string; color?: string }) {
-  return (
-    <button
-      onClick={onClick}
-      className={`rounded-full border px-3 py-1 font-mono text-[11px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-        active ? "border-primary bg-primary/15 text-primary" : "border-border text-muted-foreground hover:border-primary/40"
-      }`}
-      style={active && color ? { borderColor: color, color, backgroundColor: `${color}1f` } : undefined}
-    >
-      {label}
-    </button>
   );
 }
