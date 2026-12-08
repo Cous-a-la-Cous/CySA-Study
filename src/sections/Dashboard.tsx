@@ -168,6 +168,9 @@ export default function Dashboard({ questions, progress, onStudy, onExam, onFlas
           <p className="mt-1 text-muted-foreground/70">
             Includes 391 questions adapted from OpenExamPrep (free practice resource), reviewed against the CS0-004 blueprint — off-blueprint items removed; 100 original CS0-004-aligned questions marked with objective codes.
           </p>
+          <p className="mt-1 font-mono text-[11px] text-muted-foreground/50">
+            App updated {new Date(__BUILD_STAMP__).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })}
+          </p>
         </div>
         {totalAnswered > 0 && (
           <button
