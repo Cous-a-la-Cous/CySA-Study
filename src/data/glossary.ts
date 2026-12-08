@@ -5,7 +5,10 @@ export interface GlossaryTerm {
   name?: string;     // expansion, e.g. "Security Information and Event Management"
   def: string;       // exam-focused definition
   domain: DomainId;  // primary domain
+  category?: TermCategory; // assigned at export time below
 }
+
+export type TermCategory = "term" | "abbr" | "software";
 
 // Searchable index of CS0-004 terms and abbreviations, organized by primary domain.
 export const GLOSSARY: GlossaryTerm[] = [
@@ -135,4 +138,58 @@ const GLOSSARY_D4: GlossaryTerm[] = [
   { term: "Separation of Duties", name: "Separation of Duties", def: "Splitting critical tasks among multiple people so no one person can commit fraud or catastrophic error alone.", domain: 4 },
 ];
 
-export const ALL_GLOSSARY: GlossaryTerm[] = [...GLOSSARY, ...GLOSSARY_D2, ...GLOSSARY_D3, ...GLOSSARY_D4];
+const GLOSSARY_SOFTWARE: GlossaryTerm[] = [
+  // ─── Software & tools (all domains) ───
+  { term: "Nmap", def: "The standard network scanner: host discovery, port scanning, service/version detection, and OS fingerprinting.", domain: 2 },
+  { term: "Nessus", def: "Leading vulnerability scanner; supports credentialed checks for deep patch and configuration auditing.", domain: 2 },
+  { term: "Burp Suite", def: "Intercepting proxy for web application security testing — inspect and manipulate HTTP traffic between browser and server.", domain: 2 },
+  { term: "OWASP ZAP", def: "Free, open-source intercepting proxy and web app scanner — the no-cost alternative to Burp Suite.", domain: 2 },
+  { term: "Nikto", def: "Command-line web server scanner that flags dangerous files, outdated software, and misconfigurations.", domain: 2 },
+  { term: "Metasploit", def: "Exploitation framework used to validate that vulnerabilities are actually exploitable — assessment's proof step.", domain: 2 },
+  { term: "Nuclei", def: "Fast vulnerability scanner driven by community-written templates for specific CVEs and misconfigurations.", domain: 2 },
+  { term: "Masscan", def: "Extremely fast Internet-scale port scanner — breadth first, then follow up with Nmap for depth.", domain: 2 },
+  { term: "Wireshark", def: "Graphical protocol analyzer for deep packet inspection of PCAP files — display filters like http.request.method.", domain: 1 },
+  { term: "tcpdump", def: "Command-line packet capture tool — the lightweight way to grab traffic on a server for later analysis.", domain: 1 },
+  { term: "Zeek", name: "formerly Bro", def: "Network security monitor producing rich protocol logs and behavioral metadata — not a signature IDS.", domain: 1 },
+  { term: "Suricata", def: "Signature-based IDS/IPS that also provides network security monitoring and protocol logging.", domain: 1 },
+  { term: "Snort", def: "The classic open-source signature-based IDS/IPS — rules match traffic patterns and alert or block.", domain: 1 },
+  { term: "Splunk", def: "Canonical SIEM platform — search, correlation, dashboards, and alerting over aggregated machine data.", domain: 1 },
+  { term: "MISP", name: "Malware Information Sharing Platform", def: "Open-source threat intelligence platform for storing, correlating, and sharing IOCs.", domain: 1 },
+  { term: "OpenCTI", def: "Open-source threat intelligence platform for managing and visualizing threat knowledge and relationships.", domain: 1 },
+  { term: "ScoutSuite", def: "Multi-cloud security auditing tool that reports misconfigurations across AWS, Azure, and GCP.", domain: 2 },
+  { term: "Prowler", def: "Cloud security tool auditing AWS environments against benchmarks and best practices.", domain: 2 },
+  { term: "Trivy", def: "Scanner for container images, filesystems, and IaC — finds vulnerable packages and misconfigurations.", domain: 2 },
+  { term: "Checkov", def: "Static analysis for Infrastructure as Code — catches misconfigured Terraform/CloudFormation before deployment.", domain: 2 },
+  { term: "Atomic Red Team", def: "Library of small tests mapped to ATT&CK techniques, run to verify your detections actually fire.", domain: 3 },
+  { term: "Caldera", name: "MITRE Caldera", def: "Adversary emulation platform that chains ATT&CK techniques into automated attack scenarios.", domain: 3 },
+  { term: "Cuckoo Sandbox", def: "Open-source automated malware analysis sandbox — detonates samples and reports runtime behavior.", domain: 3 },
+  { term: "PsExec", name: "Sysinternals PsExec", def: "Legitimate remote-administration tool frequently abused for lateral movement — watch for its service creation.", domain: 1 },
+];
+
+// ── Category assignment ──
+const SOFTWARE = new Set([
+  "YARA", "Sigma",
+  ...GLOSSARY_SOFTWARE.map((t) => t.term),
+]);
+const ABBR = new Set([
+  // D1
+  "SIEM", "SOAR", "EDR", "XDR", "NDR", "IDS", "IPS", "IOC", "IOA", "TTP",
+  "STIX", "TAXII", "ISAC", "OSINT", "DGA", "C2", "UEBA", "DLP", "PCAP",
+  "MTTD", "LOLBins",
+  // D2
+  "CVE", "CVSS", "EPSS", "KEV", "SBOM", "SCA", "SAST", "DAST", "ASM",
+  "STIG", "CSPM", "IaC", "XSS", "SQLi", "IDOR", "SSRF", "OWASP",
+  // D3
+  "IRP", "RCA",
+  // D4
+  "MTTR", "MTBF", "KPI", "KRI", "RPO", "RTO", "GDPR", "HIPAA", "PCI DSS",
+]);
+
+function categorize(t: GlossaryTerm): TermCategory {
+  if (SOFTWARE.has(t.term)) return "software";
+  if (ABBR.has(t.term)) return "abbr";
+  return "term";
+}
+
+export const ALL_GLOSSARY: GlossaryTerm[] = [...GLOSSARY, ...GLOSSARY_D2, ...GLOSSARY_D3, ...GLOSSARY_D4, ...GLOSSARY_SOFTWARE]
+  .map((t) => ({ ...t, category: categorize(t) }));
