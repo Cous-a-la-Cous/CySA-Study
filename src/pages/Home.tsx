@@ -5,6 +5,7 @@ import Results from "../components/Results";
 import Flashcards from "../sections/Flashcards";
 import Objectives from "../sections/Objectives";
 import PBQSession from "../sections/PBQ";
+import Glossary from "../sections/Glossary";
 import { loadAllQuestions, shuffle } from "../data";
 import { DOMAINS } from "../data/domains";
 import type { Question } from "../data/types";
@@ -12,7 +13,7 @@ import {
   loadProgress, recordAnswer, recordExam, resetAll, type Progress,
 } from "../lib/progress";
 
-type View = "dash" | "quiz" | "results" | "flashcards" | "objectives" | "pbq";
+type View = "dash" | "quiz" | "results" | "flashcards" | "objectives" | "pbq" | "glossary";
 
 const EXAM_PLAN: [number, number][] = [[1, 14], [2, 10], [3, 10], [4, 6]]; // blueprint-weighted, 40 total
 
@@ -129,32 +130,38 @@ export default function Home() {
             <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/15 font-mono text-sm font-bold text-primary">
               Cy
             </span>
-            <span className="text-sm font-semibold tracking-tight">
+            <span className="hidden text-sm font-semibold tracking-tight sm:inline">
               CySA+ <span className="font-mono text-xs text-muted-foreground">CS0-004</span>
             </span>
           </button>
           <nav className="flex items-center gap-1">
             <button
               onClick={() => setView("objectives")}
-              className="rounded-md px-3 py-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:text-sm"
+              className="rounded-md px-2 py-2 text-xs font-medium sm:px-3 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:text-sm"
             >
               Objectives
             </button>
             <button
               onClick={() => setView("flashcards")}
-              className="rounded-md px-3 py-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:text-sm"
+              className="rounded-md px-2 py-2 text-xs font-medium sm:px-3 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:text-sm"
             >
               Flashcards
             </button>
             <button
+              onClick={() => setView("glossary")}
+              className="rounded-md px-2 py-2 text-xs font-medium sm:px-3 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:text-sm"
+            >
+              Terms
+            </button>
+            <button
               onClick={() => setView("pbq")}
-              className="rounded-md px-3 py-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:text-sm"
+              className="rounded-md px-2 py-2 text-xs font-medium sm:px-3 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:text-sm"
             >
               PBQs
             </button>
             <button
               onClick={startExam}
-              className="rounded-md bg-primary/15 px-3 py-2 text-xs font-semibold text-primary transition-colors hover:bg-primary/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:text-sm"
+              className="rounded-md bg-primary/15 px-2 py-2 text-xs sm:px-3 font-semibold text-primary transition-colors hover:bg-primary/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:text-sm"
             >
               Mock exam
             </button>
@@ -173,6 +180,7 @@ export default function Home() {
             onObjectives={() => setView("objectives")}
             onReview={startReview}
             onPBQ={() => setView("pbq")}
+            onGlossary={() => setView("glossary")}
             onReset={handleReset}
           />
         )}
@@ -199,6 +207,7 @@ export default function Home() {
         {view === "flashcards" && <Flashcards onExit={backToDash} />}
         {view === "objectives" && <Objectives onExit={backToDash} />}
         {view === "pbq" && <PBQSession onExit={backToDash} />}
+        {view === "glossary" && <Glossary onExit={backToDash} />}
       </main>
     </div>
   );

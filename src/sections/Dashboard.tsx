@@ -11,10 +11,11 @@ interface DashboardProps {
   onObjectives: () => void;
   onReview: () => void;
   onPBQ: () => void;
+  onGlossary: () => void;
   onReset: () => void;
 }
 
-export default function Dashboard({ questions, progress, onStudy, onExam, onFlashcards, onObjectives, onReview, onPBQ, onReset }: DashboardProps) {
+export default function Dashboard({ questions, progress, onStudy, onExam, onFlashcards, onObjectives, onReview, onPBQ, onGlossary, onReset }: DashboardProps) {
   if (!questions) {
     return (
       <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 px-4">
@@ -125,9 +126,14 @@ export default function Dashboard({ questions, progress, onStudy, onExam, onFlas
       {/* Domain cards */}
       <div className="mb-3 flex items-center justify-between">
         <h2 className="text-lg font-semibold">Domains</h2>
-        <button onClick={onObjectives} className="rounded-md px-3 py-1.5 font-mono text-xs text-primary transition-colors hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-          View full objectives →
-        </button>
+        <div className="flex items-center gap-1">
+          <button onClick={onGlossary} className="rounded-md px-3 py-1.5 font-mono text-xs text-primary transition-colors hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            Term index →
+          </button>
+          <button onClick={onObjectives} className="rounded-md px-3 py-1.5 font-mono text-xs text-primary transition-colors hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            View full objectives →
+          </button>
+        </div>
       </div>
       <div className="grid gap-4 md:grid-cols-2">
         {DOMAINS.map((d) => {
