@@ -4,6 +4,7 @@ import Quiz, { type QuizResult } from "../components/Quiz";
 import Results from "../components/Results";
 import Flashcards from "../sections/Flashcards";
 import Objectives from "../sections/Objectives";
+import PBQSession from "../sections/PBQ";
 import { loadAllQuestions, shuffle } from "../data";
 import { DOMAINS } from "../data/domains";
 import type { Question } from "../data/types";
@@ -11,7 +12,7 @@ import {
   loadProgress, recordAnswer, recordExam, resetAll, type Progress,
 } from "../lib/progress";
 
-type View = "dash" | "quiz" | "results" | "flashcards" | "objectives";
+type View = "dash" | "quiz" | "results" | "flashcards" | "objectives" | "pbq";
 
 const EXAM_PLAN: [number, number][] = [[1, 14], [2, 10], [3, 10], [4, 6]]; // blueprint-weighted, 40 total
 
@@ -146,6 +147,12 @@ export default function Home() {
               Flashcards
             </button>
             <button
+              onClick={() => setView("pbq")}
+              className="rounded-md px-3 py-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:text-sm"
+            >
+              PBQs
+            </button>
+            <button
               onClick={startExam}
               className="rounded-md bg-primary/15 px-3 py-2 text-xs font-semibold text-primary transition-colors hover:bg-primary/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:text-sm"
             >
@@ -165,6 +172,7 @@ export default function Home() {
             onFlashcards={() => setView("flashcards")}
             onObjectives={() => setView("objectives")}
             onReview={startReview}
+            onPBQ={() => setView("pbq")}
             onReset={handleReset}
           />
         )}
@@ -190,6 +198,7 @@ export default function Home() {
         )}
         {view === "flashcards" && <Flashcards onExit={backToDash} />}
         {view === "objectives" && <Objectives onExit={backToDash} />}
+        {view === "pbq" && <PBQSession onExit={backToDash} />}
       </main>
     </div>
   );

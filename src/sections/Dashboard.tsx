@@ -10,10 +10,11 @@ interface DashboardProps {
   onFlashcards: () => void;
   onObjectives: () => void;
   onReview: () => void;
+  onPBQ: () => void;
   onReset: () => void;
 }
 
-export default function Dashboard({ questions, progress, onStudy, onExam, onFlashcards, onObjectives, onReview, onReset }: DashboardProps) {
+export default function Dashboard({ questions, progress, onStudy, onExam, onFlashcards, onObjectives, onReview, onPBQ, onReset }: DashboardProps) {
   if (!questions) {
     return (
       <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 px-4">
@@ -42,8 +43,8 @@ export default function Dashboard({ questions, progress, onStudy, onExam, onFlas
               <span className="text-muted-foreground">Study Guide</span>
             </h1>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground md:text-base">
-              {questions.length} exam-style questions with full explanations, a blueprint-weighted mock exam,
-              flashcards, and a missed-question review deck — across all four domains.
+              {questions.length} exam-style questions with full explanations, 13 hands-on PBQ sims,
+              a blueprint-weighted mock exam, flashcards, and a missed-question review deck — across all four domains.
             </p>
             <div className="mt-4 flex flex-wrap gap-2 font-mono text-[11px] text-muted-foreground">
               <span className="rounded-full border border-border bg-background px-3 py-1">Max 85 questions</span>
@@ -77,7 +78,7 @@ export default function Dashboard({ questions, progress, onStudy, onExam, onFlas
       </div>
 
       {/* Quick actions */}
-      <div className="mb-8 grid gap-3 sm:grid-cols-3">
+      <div className="mb-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <button
           onClick={onExam}
           className="card-glow group rounded-xl border border-primary/30 bg-primary/5 p-5 text-left transition-all hover:border-primary/60 hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
@@ -97,6 +98,16 @@ export default function Dashboard({ questions, progress, onStudy, onExam, onFlas
           <p className="mt-1.5 font-semibold">{missedCount} question{missedCount === 1 ? "" : "s"} to fix</p>
           <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
             Every question you've gotten wrong, drilled until it sticks.
+          </p>
+        </button>
+        <button
+          onClick={onPBQ}
+          className="card-glow group rounded-xl border border-border bg-card p-5 text-left transition-all hover:border-amber-400/50 hover:bg-amber-400/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-amber-300">PBQ sims</p>
+          <p className="mt-1.5 font-semibold">13 performance-based</p>
+          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+            Sequencing, matching, and log analysis — the hands-on questions at the top of the real exam.
           </p>
         </button>
         <button
@@ -169,7 +180,7 @@ export default function Dashboard({ questions, progress, onStudy, onExam, onFlas
             Includes 391 questions adapted from OpenExamPrep (free practice resource), reviewed against the CS0-004 blueprint — off-blueprint items removed; 100 original CS0-004-aligned questions marked with objective codes.
           </p>
           <p className="mt-1 font-mono text-[11px] text-muted-foreground/50">
-            App updated {new Date(__BUILD_STAMP__).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })}
+            App updated {new Date(__BUILD_STAMP__).toLocaleString("en-US", { year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "UTC" })} UTC
           </p>
         </div>
         {totalAnswered > 0 && (
